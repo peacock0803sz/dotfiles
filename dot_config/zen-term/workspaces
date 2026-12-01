@@ -9,6 +9,6 @@
 
 # vde-layout の wide プリセット (aibo | editor / terminal) を main + ドロワーで組んだもの。
 # ZenTerm のドロワーは右と下にしか付かないので、aibo は左ではなく右に来る
+
 [dotfiles]
 path   = ~/dotfiles
-main   = "zmx-pane shell"

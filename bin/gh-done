@@ -1,0 +1,234 @@
+#!/usr/bin/env -S uv run --script
+# vim: set filetype=python:
+# /// script
+# requires-python = ">=3.14"
+# dependencies = []
+# ///
+"""
+gh-done - merged/closed になった issue/PR の GitHub 通知スレッドを Done にする
+
+通知の一覧と Done は GraphQL に無いので REST で、issue/PR の状態は GraphQL でまとめて取る
+"""
+
+import json
+import logging
+import re
+import subprocess
+import sys
+from argparse import ArgumentParser
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from itertools import batched
+from typing import Literal, Self
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+type State = Literal["open", "merged", "closed"]
+
+API = "https://api.github.com"
+BATCH = 50  # 1 回の GraphQL で状態を取る issue/PR の数
+
+logger = logging.getLogger("gh-done")
+
+
+@dataclass(frozen=True, slots=True)
+class Subject:
+    type: str
+    title: str
+    url: str | None  # Release などは API の URL を持たないことがある
+
+
+@dataclass(frozen=True, slots=True)
+class Repository:
+    owner: str
+    name: str
+    full_name: str
+
+
+@dataclass(frozen=True, slots=True)
+class Thread:
+    """REST の通知スレッドのうち、使うところだけ"""
+
+    id: str
+    subject: Subject
+    repository: Repository
+
+    @classmethod
+    def from_json(cls, raw: dict) -> Self:
+        subject, repository = raw["subject"], raw["repository"]
+        return cls(
+            id=raw["id"],
+            subject=Subject(
+                type=subject["type"], title=subject["title"], url=subject["url"]
+            ),
+            repository=Repository(
+                owner=repository["owner"]["login"],
+                name=repository["name"],
+                full_name=repository["full_name"],
+            ),
+        )
+
+    @property
+    def is_issue(self) -> bool:
+        return self.subject.type == "Issue" and bool(self.subject.url)
+
+    @property
+    def is_pr(self) -> bool:
+        return self.subject.type == "PullRequest" and bool(self.subject.url)
+
+    @property
+    def number(self) -> int | None:
+        if not (self.is_issue or self.is_pr) or self.subject.url is None:
+            return None
+        return int(self.subject.url.rsplit("/", 1)[-1])
+
+    @property
+    def label(self) -> str:
+        if self.number is None:
+            return f"{self.repository.full_name} {self.subject.title}"
+        return f"{self.repository.full_name}#{self.number} {self.subject.title}"
+
+
+def request(
+    token: str, method: str, url: str, body: dict | None = None
+) -> tuple[dict | list | None, str | None]:
+    """レスポンスの JSON と、Link ヘッダにある次のページの URL を返す
+
+    JSON は通知の一覧なら配列、GraphQL ならオブジェクト、DELETE なら空で None になる
+    """
+    req = Request(
+        url,
+        data=None if body is None else json.dumps(body).encode(),
+        method=method,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "gh-done",
+        },
+    )
+    with urlopen(req) as res:
+        raw = res.read()
+        next_url = re.search(r'<([^>]+)>;\s*rel="next"', res.headers.get("Link", ""))
+    return (json.loads(raw) if raw else None), (next_url and next_url[1])
+
+
+def list_threads(token: str, repo: str | None) -> list[Thread]:
+    # all=true で既読(未 Done)のスレッドも対象にする
+    path = f"repos/{repo}/notifications" if repo else "notifications"
+    url: str | None = f"{API}/{path}?all=true&per_page=100"
+    threads: list[Thread] = []
+    while url:
+        page, url = request(token, "GET", url)
+        if not isinstance(page, list):
+            continue
+        threads += [Thread.from_json(t) for t in page]
+    return threads
+
+
+def fetch_states(
+    token: str, threads: Iterable[Thread]
+) -> Iterator[tuple[Thread, State | None]]:
+    """BATCH 件ずつ状態を取り、スレッドと状態の組を返す。取れなかったものは None"""
+    for chunk in batched(threads, BATCH):
+        params, fields, variables = [], [], {}
+        for j, t in enumerate(chunk):
+            params.append(f"$o{j}: String!, $n{j}: String!")
+            fields.append(
+                f"t{j}: repository(owner: $o{j}, name: $n{j}) {{"
+                f" issueOrPullRequest(number: {t.number}) {{"
+                " ... on Issue { state } ... on PullRequest { state } } }"
+            )
+            variables[f"o{j}"] = t.repository.owner
+            variables[f"n{j}"] = t.repository.name
+        query = f"query({', '.join(params)}) {{ {' '.join(fields)} }}"
+
+        result, _ = request(
+            token, "POST", f"{API}/graphql", {"query": query, "variables": variables}
+        )
+        if not isinstance(result, dict):
+            logger.warning("GraphQL の結果が空でした")
+            yield from ((t, None) for t in chunk)
+            continue
+        data = result.get("data")
+        if data is None:
+            logger.error(json.dumps(result.get("errors"), ensure_ascii=False))
+            sys.exit(1)
+        for j, t in enumerate(chunk):
+            item = (data.get(f"t{j}") or {}).get("issueOrPullRequest")
+            # Issue は OPEN/CLOSED、PR は OPEN/CLOSED/MERGED
+            yield t, item["state"].lower() if item else None
+
+
+def mark_done(token: str, thread_id: str) -> None:
+    request(token, "DELETE", f"{API}/notifications/threads/{thread_id}")
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dry-run", "-n", action="store_true", help="Done にせず対象を表示する"
+    )
+    parser.add_argument("--repo", "-r", metavar="OWNER/REPO", help="リポジトリで絞る")
+    parser.add_argument(
+        "--verbose",
+        "-v",
+        action="count",
+        default=0,
+        help="-v で Done にした件、-vv で Done にしない件も出す",
+    )
+    args = parser.parse_args()
+
+    logging.basicConfig(
+        # 0: WARNING, 1: INFO, 2 以上: DEBUG
+        level=max(logging.DEBUG, logging.WARNING - 10 * args.verbose),
+        format="%(levelname)s %(message)s",
+    )
+
+    token = subprocess.run(
+        ["gh", "auth", "token"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+    done = skipped = 0
+    targets: list[Thread] = []
+    for t in list_threads(token, args.repo):
+        if t.is_issue or t.is_pr:
+            targets.append(t)
+        else:
+            logger.debug("skip (%s): %s", t.subject.type, t.label)
+            skipped += 1
+
+    for t, state in fetch_states(token, targets):
+        if state is None:
+            logger.warning("skip (取得失敗): %s", t.label)
+            skipped += 1
+            continue
+        if state == "open":
+            logger.debug("skip (open): %s", t.label)
+            skipped += 1
+            continue
+
+        if args.dry_run:
+            logger.info("[dry-run] %s: %s", state, t.label)
+        else:
+            try:
+                mark_done(token, t.id)
+            except HTTPError as e:
+                logger.warning("failed (HTTP %s): %s", e.code, t.label)
+                skipped += 1
+                continue
+            logger.info("done (%s): %s", state, t.label)
+        done += 1
+
+    if args.dry_run:
+        logger.info("Done 候補 %d 件、対象外 %d 件 (dry-run)", done, skipped)
+    else:
+        logger.info("%d 件を Done にしました、対象外 %d 件", done, skipped)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except HTTPError as e:
+        logger.error("HTTP %s %s: %s", e.code, e.reason, e.url)
+        sys.exit(1)

@@ -50,6 +50,7 @@ nixpkgs.lib.nixosSystem {
     inputs.nix-monitored.nixosModules.default
     ../../nixos/default.nix
     ../../nixos/docker.nix
+    ../../nixos/gh-done.nix
     ../../nixos/gitea-actions-runner.nix
     ../../nixos/hermes.nix
     ../../nixos/neovim.nix

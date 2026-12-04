@@ -510,11 +510,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796307954,
-        "narHash": "sha256-28MM0hl6KEPgG7scd1Us9rUWthfelVBws3Ty7VxgwLo=",
+        "lastModified": 1796415608,
+        "narHash": "sha256-cYmh58lAsZ69VzoYtf7kmbA+gx6vk8EsJ+ODKNiItjc=",
         "owner": "natsukium",
         "repo": "mcp-servers-nix",
-        "rev": "eb80e403c30f601f9235d8a3e53210d973d0a596",
+        "rev": "546699b3b1c93fb90e09c07e42dfd0b5d2a6d934",
         "type": "github"
       },
       "original": {

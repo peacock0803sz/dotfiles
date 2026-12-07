@@ -10,13 +10,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "langsmith": "^0.11.8"
+    "langsmith": "^0.14.4"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.5.0",
-    "@types/node": "^24.19.2",
-    "oxfmt": "^0.77.0",
-    "oxlint": "^1.92.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@types/node": "^24.19.4",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   }
 }

@@ -34,21 +34,11 @@ nixpkgs.lib.nixosSystem {
       networking.hosts."100.98.92.79" = [ "grafana.p3ac0ck.net" ];
     }
 
-    {
-      # home-manager/programs/adroit-remote.nix で入れる adroit のビルド済みバイナリ
-      nix.settings = {
-        extra-substituters = [ "https://adroit.cachix.org" ];
-        extra-trusted-public-keys = [ "adroit.cachix.org-1:fWcTwjPH//igrya2gumlBcKRSzhRr3p4JqHAsFL8N9Y=" ];
-      };
-    }
-
-    # adroit の gateway (user service) をログイン無しでも動かす
-    { users.users.${username}.linger = true; }
-
     inputs.disko.nixosModules.disko
     inputs.nix-index-database.nixosModules.nix-index
     inputs.nix-monitored.nixosModules.default
     ../../nixos/default.nix
+    ../../nixos/adroit-remote.nix
     ../../nixos/docker.nix
     ../../nixos/gh-done.nix
     ../../nixos/gitea-actions-runner.nix

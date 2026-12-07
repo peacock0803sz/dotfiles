@@ -2,7 +2,7 @@
 # 上流の `adroit remote enable` は current_exe() の /nix/store パスをユニットに書き込み、
 # 更新や GC で壊れるため、同じ内容のユニット (crates/host/src/service.rs の systemd()) を宣言する。
 # ユニット名も上流と揃えてあるので、`adroit remote enable` / `disable` は使わないこと。
-# ログイン無しで動かすための linger は NixOS 側 (users.users.<name>.linger) で有効にする
+# ログイン無しで動かすための linger と Cachix は NixOS 側の nixos/adroit-remote.nix で設定する
 { pkgs, lib, config, inputs, ... }:
 let
   adroit = inputs.adroit.packages.${pkgs.stdenv.hostPlatform.system}.default;

@@ -32,6 +32,7 @@ nixpkgs.lib.nixosSystem {
     inputs.nix-index-database.nixosModules.nix-index
     inputs.nix-monitored.nixosModules.default
     ../../nixos/default.nix
+    ../../nixos/adroit-remote.nix
     ../../nixos/docker.nix
     ../../nixos/neovim.nix
     ../../nixos/lemonade.nix
@@ -54,6 +55,7 @@ nixpkgs.lib.nixosSystem {
           ../../home-manager/platforms/nixos.nix
           ../../home-manager/presets/huge.nix
           ../../home-manager/programs/agent-skills.nix
+          ../../home-manager/programs/adroit-remote.nix
         ];
       };
     }

@@ -784,11 +784,11 @@
     },
     "nixpkgs-staging": {
       "locked": {
-        "lastModified": 1796580391,
-        "narHash": "sha256-LGA0hjVfCYQMScK3M9QfSIQReHaBf1llG5tug/yTHpE=",
+        "lastModified": 1796624032,
+        "narHash": "sha256-BvARe01Bxs1LDBldaofWCMjWcKC7/X9/6Brherz0t68=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "55da1803a01f01c95fcdee3f5982033a7a2f56c6",
+        "rev": "7ad89869e1b95949900fc0359de7f4929a28bc93",
         "type": "github"
       },
       "original": {

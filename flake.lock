@@ -470,11 +470,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796610419,
-        "narHash": "sha256-j0RPaYx2zN2nKOcHo0JzCWwaCAMkFjzBVLV+PCh/w0o=",
+        "lastModified": 1796644087,
+        "narHash": "sha256-KDnqA7SKDVfzMRAi4w5r10m60UI++G1EUE5f9W5Q4oM=",
         "owner": "peacock0803sz",
         "repo": "Lanterna",
-        "rev": "88b50bd2c782da14af066fcebdb9c843a4e4b0b9",
+        "rev": "5eb4f28db3a4c7dc0dbfefd852c2ae87da9822b1",
         "type": "github"
       },
       "original": {

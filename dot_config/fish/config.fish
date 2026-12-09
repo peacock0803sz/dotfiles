@@ -94,7 +94,10 @@ set --export NOTIZEN_ROOT "$HOME/notizen/"
 # Aliases / Abbreviations {{{
 alias git-root "git rev-parse --show-toplevel"
 abbr --add rm 'gomi'
-abbr --add lemonade "lemonade --host=$(echo $SSH_CLIENT | cut -d ' '  -f 1)"
+# pbcopy の無い環境 (SSH 先の NixOS など) では、OSC 52 で手元のクリップボードへ送る fish_clipboard_copy を使う
+if not type -q pbcopy
+    abbr --add pbcopy fish_clipboard_copy
+end
 abbr --add yq gojq # yq to gojq
 abbr --add tf terraform
 abbr --add tfa terrarchive

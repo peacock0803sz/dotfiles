@@ -19,6 +19,11 @@ set -g visual-bell off
 # Allow OSC passthrough for Ghostty desktop notifications
 set -g allow-passthrough on
 
+# OSC 52 clipboard: アプリ (nvim など) のコピーを外側のターミナルへ流す (既定の external はアプリからの OSC 52 を無視する)。
+# 読み取り要求も外側のターミナルへ取りに行く (既定の buffer だと tmux のペーストバッファが返る)
+set -s set-clipboard on
+set -s get-clipboard request
+
 # Keybinds {{{
 setw -g mouse on
 setw -g mode-keys vi

@@ -24,7 +24,7 @@
     gomi
     gojq
     jq
-    lemonade
+    # lemonade
     ripgrep
     tea
     trash-cli

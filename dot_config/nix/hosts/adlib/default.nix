@@ -22,7 +22,7 @@ inputs.nix-darwin.lib.darwinSystem {
     inputs.home-manager.darwinModules.home-manager
     inputs.nix-index-database.darwinModules.nix-index
     ../../nix-darwin
-    ../../nix-darwin/lemonade.nix
+    # ../../nix-darwin/lemonade.nix
 
     {
       # エージェントは向こうから動き出すので、VM 内ではスリープも画面ロックもさせない

@@ -27,7 +27,7 @@ nixpkgs.lib.nixosSystem {
     ./hardware.nix
     ../../nixos
     ../../nixos/anyconnect.nix
-    ../../nixos/lemonade.nix
+    # ../../nixos/lemonade.nix
     ../../nixos/prometheus-exporters.nix
 
     home-manager.nixosModules.home-manager

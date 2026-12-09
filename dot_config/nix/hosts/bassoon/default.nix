@@ -28,7 +28,7 @@ nixpkgs.lib.nixosSystem {
     ../../nixos/grafana.nix
     ../../nixos/grafana-kiosk.nix
     ../../nixos/grafana-signage.nix
-    ../../nixos/lemonade.nix
+    # ../../nixos/lemonade.nix
     ../../nixos/notizen-server.nix
     ../../nixos/oksskolten.nix
     ../../nixos/samba.nix

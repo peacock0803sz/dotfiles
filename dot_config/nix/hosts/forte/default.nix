@@ -35,7 +35,7 @@ nixpkgs.lib.nixosSystem {
     ../../nixos/adroit-remote.nix
     ../../nixos/docker.nix
     ../../nixos/neovim.nix
-    ../../nixos/lemonade.nix
+    # ../../nixos/lemonade.nix
     ../../nixos/prometheus-exporters.nix
     # ../../nixos/prometheus-agents-usage.nix
 

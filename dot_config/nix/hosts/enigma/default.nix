@@ -45,7 +45,7 @@ nixpkgs.lib.nixosSystem {
     ../../nixos/hermes.nix
     ../../nixos/neovim.nix
     ../../nixos/notizen-syncer.nix
-    ../../nixos/lemonade.nix
+    # ../../nixos/lemonade.nix
     ../../nixos/prometheus-exporters.nix
     ../../nixos/prometheus-agents-usage.nix
     ../../nixos/update-flake.nix

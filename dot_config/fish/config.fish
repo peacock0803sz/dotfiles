@@ -1,23 +1,15 @@
 # vim:foldmethod=marker
 fish_default_key_bindings
 set --global --export fish_greeting
-set --global --export LANG en_US.UTF-8
-set --global --export XDG_CONFIG_HOME $HOME/.config
+# PATH と環境変数はログインシェルの zsh と共有するので home-manager (session.nix など) で設定する。
+# ここには対話用の設定と、fish 専用にしておく secrets.fish だけを置く
 
 # Host/OS specific settings {{{
 switch (uname -s)
     case Darwin
         source $HOME/dotfiles/dot_config/fish/darwin.fish
-        if test $(hostname) = arpeggio
-            source $HOME/dotfiles/dot_config/fish/work.fish
-        end
-    case Linux
-        source $HOME/dotfiles/dot_config/fish/linux.fish
 end
 # }}}
-
-fish_add_path $HOME/.local/bin
-fish_add_path $HOME/dotfiles/bin
 
 function mkcd
     mkdir -p $argv[1] && cd $argv[1]
@@ -42,11 +34,6 @@ bind \ct fzf-wt
 
 # neovim {{{
 if test (command -v nvim)
-    # neovim
-    set --global --export EDITOR nvim
-    # man
-    set --global --export MANPAGER 'nvim -c ASMANPAGER -'
-
     # aibo.nvim {{{
     function aibo
         if not set -q NVIM_APPNAME
@@ -76,10 +63,6 @@ end
 if test $(command -v direnv)
     direnv hook fish | source
 end
-
-# notizen {{{
-set --export NOTIZEN_ROOT "$HOME/notizen/"
-# }}}
 
 # https://github.com/yuki-yano/zeno.zsh {{{
 # set --global --export ZENO_ROOT $HOME/.local/share/fish/plugins/zeno.zsh

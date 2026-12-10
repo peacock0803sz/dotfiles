@@ -1,17 +1,6 @@
-set --export --global HOMEBREW_NO_AUTO_UPDATE 1
+# Homebrew の環境変数と PATH は home-manager/session.nix で設定する
 alias tailscale "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 # alias rosetta "arch -x86_64 $(which fish)"
-
-# Homebrew
-switch (uname -m)
-    case x86_64
-        set --export --global HOMEBREW_PREFIX /usr/local
-    case arm64
-        set --export --global HOMEBREW_PREFIX /opt/homebrew
-end
-
-eval ($HOMEBREW_PREFIX/bin/brew shellenv)
-fish_add_path "$HOMEBREW_PREFIX/sbin"
 
 if test -f $HOME/.config/op/plugins.sh
   source "$HOME/.config/op/plugins.sh"
@@ -27,7 +16,4 @@ abbr vz "nix run github:takeokunn/darwin-vz-nix#darwin-vz-nix --"
 # Language specific settings {{{
 # Go
 fish_add_path $GOPATH/bin
-
-# Python
-set --global --export PIP_REQUIRE_VIRTUALENV 1
 # }}}

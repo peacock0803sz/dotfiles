@@ -7,8 +7,13 @@ let
   tartHomeDir = "/Volumes/Cache/tart";
 in
 {
-  # tartはVMとpullしたイメージをTART_HOME配下に置く(未設定なら~/.tart)
-  home.sessionVariables.TART_HOME = tartHomeDir;
+  home.sessionVariables = {
+    # tartはVMとpullしたイメージをTART_HOME配下に置く(未設定なら~/.tart)
+    TART_HOME = tartHomeDir;
+    CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
+    GOPRIVATE = "github.com/groove-x";
+  };
+  home.sessionPath = [ "$HOME/develop/chrominum/depot_tools" ];
 
   home.packages = with pkgs; [
     brewCasks.chatgpt

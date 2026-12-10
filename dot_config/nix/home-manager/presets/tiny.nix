@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   imports = [
     ../profile.nix
+    ../session.nix
 
     ../programs/bat.nix
     ../programs/fish.nix

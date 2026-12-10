@@ -104,7 +104,8 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGZoZMoFitD0cy5UUiqRdvZqH/1yiE9+8yKo2YC2heiH"
     ];
     packages = [ ];
-    shell = pkgs.fish;
+    # 対話シェルは home-manager の ~/.zshrc で fish に exec する
+    shell = pkgs.zsh;
   };
   users.groups.workgroup = { };
   users.users.root = {
@@ -115,6 +116,11 @@
 
   programs = {
     fish.enable = true;
+    zsh = {
+      enable = true;
+      # /etc/zshrc では compinit が interactiveShellInit より前に走る。fish に exec するだけの zsh には要らない
+      enableGlobalCompInit = false;
+    };
     nix-ld.enable = true;
     vim = {
       enable = true;

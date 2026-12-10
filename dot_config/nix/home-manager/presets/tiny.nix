@@ -5,6 +5,7 @@
 
     ../programs/bat.nix
     ../programs/fish.nix
+    ../programs/zsh.nix
   ];
 
   profile.levels = [ "tiny" ];

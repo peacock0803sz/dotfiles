@@ -41,14 +41,18 @@
     hostPlatform = system;
     config.allowUnfree = true;
   };
-  users.users.${username} = {
-    home = "/Users/${username}";
-    shell = pkgs.fish;
-  };
+  # shell は knownUsers に入れたユーザーにしか適用されないので書かない。ログインシェルは extraActivation の chsh で決める
+  users.users.${username}.home = "/Users/${username}";
   environment = {
     shells = [ pkgs.fish ];
   };
   programs.fish.enable = true;
+  # 対話の zsh は ~/.zshrc で fish に exec するだけなので、/etc/zshrc の補完とプロンプトの初期化を省く
+  programs.zsh = {
+    enableGlobalCompInit = false;
+    enableBashCompletion = false;
+    promptInit = "";
+  };
 
   # cask は隔離用の adlib にも入るので、ここには置かずホスト側で選ぶ (手元機は workstation.nix)
   homebrew = {
@@ -67,8 +71,9 @@
     stateVersion = 5;
 
     primaryUser = username;
+    # ログインシェルは /etc/shells に最初からあり、nix store が壊れても使える /bin/zsh にする
     activationScripts.extraActivation.text = ''
-      chsh -s /Users/${username}/.nix-profile/bin/fish ${username}
+      chsh -s /bin/zsh ${username}
     '';
     # + nixpkgs.lib.optionalString (
     #  nixpkgs.stdenv.isAarch64 ''softwareupdate --install-rosetta --agree-to-license''

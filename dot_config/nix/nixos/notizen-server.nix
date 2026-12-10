@@ -78,7 +78,8 @@
       User = inputs.username;
       WorkingDirectory = "/home/${inputs.username}/notizen";
       # flock で重複実行を防止（タイマーとwatchexecの同時トリガー対策）
-      ExecStart = "${inputs.pkgs.flock}/bin/flock -n /tmp/notizen-build.lock -c 'source .venv/bin/activate.fish && ${inputs.pkgs.gnumake}/bin/make html'";
+      # flock -c は $SHELL (User= のユニットではログインシェル) で動くので、これまでと同じ fish を明示する
+      ExecStart = "${inputs.pkgs.flock}/bin/flock -n /tmp/notizen-build.lock ${inputs.pkgs.fish}/bin/fish -c 'source .venv/bin/activate.fish && ${inputs.pkgs.gnumake}/bin/make html'";
     };
     path = [ inputs.pkgs.bash inputs.pkgs.gnumake ];
   };

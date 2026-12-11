@@ -111,11 +111,11 @@
     "vercel-labs": {
       "flake": false,
       "locked": {
-        "lastModified": 1795202386,
-        "narHash": "sha256-gGacyJJnu1wf2y1CKGVjIyVbTOBnkly2ouYQSbgPb0E=",
+        "lastModified": 1796992437,
+        "narHash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=",
         "owner": "vercel-labs",
         "repo": "agent-skills",
-        "rev": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+        "rev": "18e8440f8e9eebe072fe1617bf19af957e942a97",
         "type": "github"
       },
       "original": {

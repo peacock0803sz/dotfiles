@@ -1086,11 +1086,11 @@
         "vim-src": "vim-src"
       },
       "locked": {
-        "lastModified": 1796976318,
-        "narHash": "sha256-P8GvbZLX1FiAgb1fbhxOfu0235nQPXNvDHmNMcGdUzs=",
+        "lastModified": 1797050398,
+        "narHash": "sha256-wJxkcLvNnn1EshU98XU+nI0mmA8GolFfTlAQLWmeor8=",
         "owner": "kawarimidoll",
         "repo": "vim-overlay",
-        "rev": "8a129d4833f14fd0b0ee244ec4c2c95caf41d803",
+        "rev": "fa4bb79fd6cb149e8b52eb1be3703942673bfa7b",
         "type": "github"
       },
       "original": {

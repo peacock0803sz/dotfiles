@@ -426,11 +426,11 @@
     "google": {
       "flake": false,
       "locked": {
-        "lastModified": 1797018619,
-        "narHash": "sha256-oolPC5YLiNweR7o4uq3PvItaTRhooViAhjbEdyYUUO4=",
+        "lastModified": 1797025859,
+        "narHash": "sha256-eaPyKZAPTa38BbOUkIS2wv+9JTRWxdRtFD2uFOrAHg8=",
         "owner": "google",
         "repo": "skills",
-        "rev": "ac9c0d9a08381ba28b6496e406a2e5f7ad39ae5b",
+        "rev": "28e9c53a55d63aba90db1b675ed06f24278a6455",
         "type": "github"
       },
       "original": {
@@ -1033,11 +1033,11 @@
     "superpowers": {
       "flake": false,
       "locked": {
-        "lastModified": 1793744227,
-        "narHash": "sha256-rP5YsyGuPd9YSW/Fj3aukrq1bLuV+nwwQMK4JaZQgkI=",
+        "lastModified": 1797033615,
+        "narHash": "sha256-uAzQlxQtuWLyT1XQqm/NOSzkT5TXpQgWLH+tUWMiXSM=",
         "owner": "obra",
         "repo": "superpowers",
-        "rev": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
         "type": "github"
       },
       "original": {

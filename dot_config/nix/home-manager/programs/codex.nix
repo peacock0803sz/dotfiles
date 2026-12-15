@@ -26,12 +26,16 @@ let
       '');
     };
 
+  # mcp-servers-nix は programs の headers を空でも `headers = {}` として出力する。
+  # Codex は -c で渡された未知のキーを拒否して起動しなくなるため、ここで落とす
+  programServers = lib.mapAttrs (_: server: lib.removeAttrs server [ "headers" ])
+    (import ./mcp-servers { inherit pkgs mcp-servers-nix; });
+
   mcpConfig = mcp-servers-nix.lib.mkConfig pkgs {
     flavor = "codex";
     format = "toml-inline";
     fileName = ".mcp.toml";
-    programs = import ./mcp-servers/programs.nix { inherit pkgs mcp-servers-nix; };
-    settings.servers = {
+    settings.servers = programServers // {
       kubernetes = import ./mcp-servers/kubernetes { inherit pkgs; };
       git_p3ac0ck_net = withSecrets "git-p3ac0ck-net" "" (import ./mcp-servers/gitea {
         inherit pkgs;

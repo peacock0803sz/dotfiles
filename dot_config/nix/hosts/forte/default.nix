@@ -35,6 +35,7 @@ nixpkgs.lib.nixosSystem {
     ../../nixos/adroit-remote.nix
     ../../nixos/docker.nix
     ../../nixos/neovim.nix
+    ../../nixos/notizen-syncer.nix
     # ../../nixos/lemonade.nix
     ../../nixos/prometheus-exporters.nix
     # ../../nixos/prometheus-agents-usage.nix
@@ -54,6 +55,7 @@ nixpkgs.lib.nixosSystem {
           ../../home-manager
           ../../home-manager/platforms/nixos.nix
           ../../home-manager/presets/huge.nix
+          # ../../home-manager/presets/work.nix
           ../../home-manager/programs/agent-skills.nix
           ../../home-manager/programs/adroit-remote.nix
         ];

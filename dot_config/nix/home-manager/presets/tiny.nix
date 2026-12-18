@@ -23,6 +23,7 @@
     gh
     ghq
     git-credential-oauth
+    gitea-cli
     gomi
     gojq
     jq

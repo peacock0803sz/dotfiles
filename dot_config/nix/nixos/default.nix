@@ -122,6 +122,9 @@
       enableGlobalCompInit = false;
     };
     nix-ld.enable = true;
+    # root の nixos-rebuild が非公開 flake (gx-nur) を git+ssh で取得する時、非対話でホスト鍵を承認できず失敗するため宣言する
+    ssh.knownHosts."github.com".publicKey =
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
     vim = {
       enable = true;
       defaultEditor = true;

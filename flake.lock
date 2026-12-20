@@ -8,11 +8,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796541204,
-        "narHash": "sha256-sCcZKM0714Pl1ZRnGOLOM5g8SwofzaLFDakbDJnA0MA=",
+        "lastModified": 1797799372,
+        "narHash": "sha256-xvsvVB4xK5lunKE3kZ1zROVUOLMJdHUOnLIFkRhuu6M=",
         "owner": "adroit-app",
         "repo": "Adroit",
-        "rev": "3c531e591679c1604ce15dd48dc5ee6ad9eb64f0",
+        "rev": "f0cc242155e74b71d5d1e40b97bb4a8032b18f64",
         "type": "github"
       },
       "original": {
@@ -143,11 +143,11 @@
     },
     "crane": {
       "locked": {
-        "lastModified": 1791754810,
-        "narHash": "sha256-cN0Mgk+sQtCJcGWs9H4M0CnLRAuC4I8aCwiBTcBJs6E=",
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "bd63bf1d0a0f6dcacd7549c714a671ee63b0db6a",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
         "type": "github"
       },
       "original": {
@@ -630,16 +630,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794638954,
-        "narHash": "sha256-DLpKcNwBUiH6GX9RKF2Hl53xD6mrFmBPexlGOpGEiLI=",
+        "lastModified": 1794643856,
+        "narHash": "sha256-pP5ElLE4o761LleQrzfX1ics0/xsS035Ku19vX5oDog=",
         "owner": "lambdalisue",
         "repo": "nix-github-release",
-        "rev": "f6fd9d6dfbc98ec1791b90c0a94cd4d78e328811",
+        "rev": "5b7e3e188260ae62fa8bda9f326553358350a2ba",
         "type": "github"
       },
       "original": {
         "owner": "lambdalisue",
-        "ref": "v0.1.2",
+        "ref": "v0.1.3",
         "repo": "nix-github-release",
         "type": "github"
       }
@@ -725,11 +725,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1791956154,
-        "narHash": "sha256-gJX2+xcImvxBCI3bp7zXKLUX2AwsdTxMgJ1UX/5Hm/o=",
-        "rev": "55bfb4d7437bd4e09ab7cba58a43bd68eb310044",
+        "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1092090.55bfb4d7437b/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -1016,10 +1016,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1792133817,
-        "narHash": "sha256-LivT78KkZ18adR5daoXj2nlIOxuLw6B96nvW4FOl4d0=",
+        "lastModified": 1796466421,
+        "narHash": "sha256-INKS/ZtvjXLYYer6IiYuZWTOlThOO5mYU5YprZkA4jc=",
         "ref": "refs/heads/master",
-        "rev": "ec07af44be2e0ce4e1a17e00a97d44232607c1ec",
+        "rev": "3c1261f35bbe790053bfd44c4878ff968f70842e",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/oxalica/rust-overlay"

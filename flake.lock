@@ -491,11 +491,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797765218,
-        "narHash": "sha256-8PgsEoiLdIy7XZ0ET8WMVpYt9OR8FIYdNXTB9omg9kY=",
+        "lastModified": 1797794026,
+        "narHash": "sha256-NeBpOPJpFLubZUQ+v6/3hKUUnH/GkXIDYYZVck7sMCw=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "413e23fe4d8be2d4316dfb80a2049beefc77c26a",
+        "rev": "d00da780c41149bc0fb0e1919c784b183b943241",
         "type": "github"
       },
       "original": {

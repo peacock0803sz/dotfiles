@@ -11,6 +11,23 @@ let
   notchbarHook = state: {
     hooks = [{ type = "command"; command = "~/.claude/notchbar-event Claude ${state}"; }];
   };
+
+  # spec-kit の specs/ と superpowers の docs/superpowers/ の実体を notizen 側に置き、
+  # リポジトリからは symlink で参照する。link を持たない古い notizen や未導入のホストでも
+  # セッション開始を妨げないよう、失敗は無視する
+  notizenAgentsDir = "${homeDirectory}/notizen/source/Agents";
+  notizenLinkHook = {
+    matcher = "startup|resume";
+    hooks = [{ type = "command"; command = ''notizen link "$CLAUDE_PROJECT_DIR" 2>/dev/null || true''; }];
+  };
+  # セッション途中で別の worktree へ移っても SessionStart は再発火せず、CLAUDE_PROJECT_DIR も
+  # 開始時のままなので、移動先は hook 入力の cwd から取る
+  notizenLinkCwdHook = {
+    hooks = [{
+      type = "command";
+      command = ''notizen link "$(${pkgs.jq}/bin/jq -r .cwd)" 2>/dev/null || true'';
+    }];
+  };
 in
 {
   home.packages = [
@@ -70,8 +87,10 @@ in
             hooks = [{ type = "command"; command = "~/.claude/notify 'Claude Code' 'MCP needs input'"; }];
           }
         ] ++ lib.optional notchbarEnabled (notchbarHook "Waiting");
+        # `//` は属性ごと上書きするので、notchbar 用の SessionStart もここで連結する
+        SessionStart = [ notizenLinkHook ] ++ lib.optional notchbarEnabled (notchbarHook "Idle");
+        CwdChanged = [ notizenLinkCwdHook ];
       } // lib.optionalAttrs notchbarEnabled {
-        SessionStart = [ (notchbarHook "Idle") ];
         UserPromptSubmit = [ (notchbarHook "Working") ];
         PreToolUse = [ (notchbarHook "Working") ];
         PostToolUse = [ (notchbarHook "Auto") ];
@@ -81,6 +100,8 @@ in
       };
 
       permissions = {
+        # symlink 越しの書き込みは解決先で判定されるため、作業ディレクトリ外の notizen 側を許可対象に含める
+        additionalDirectories = [ notizenAgentsDir ];
         deny = [
           "Bash(rm -rf /*)"
           "Bash(rm -rf /)"

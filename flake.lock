@@ -61,11 +61,11 @@
     "anthropic": {
       "flake": false,
       "locked": {
-        "lastModified": 1796405336,
-        "narHash": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
+        "lastModified": 1797968997,
+        "narHash": "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=",
         "owner": "anthropics",
         "repo": "skills",
-        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "rev": "719bc4d770751e89b8937629f83a2f87bcdef070",
         "type": "github"
       },
       "original": {
@@ -426,11 +426,11 @@
     "google": {
       "flake": false,
       "locked": {
-        "lastModified": 1797890124,
-        "narHash": "sha256-1bEotENd0B4CYzhV29ljFY7SXtVg3gqyBZkcRXCnj2Y=",
+        "lastModified": 1797954616,
+        "narHash": "sha256-8o2q1iMALtKvTp4l5ftM/CIbABV4AFOJIdt09jPJwk4=",
         "owner": "google",
         "repo": "skills",
-        "rev": "50f46fa074ee77168d1d3ea8b01bc859b33a95be",
+        "rev": "800a8dc94c0853ddf23b9efd788eb95390b3f8e6",
         "type": "github"
       },
       "original": {

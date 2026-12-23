@@ -426,11 +426,11 @@
     "google": {
       "flake": false,
       "locked": {
-        "lastModified": 1797954616,
-        "narHash": "sha256-8o2q1iMALtKvTp4l5ftM/CIbABV4AFOJIdt09jPJwk4=",
+        "lastModified": 1797991361,
+        "narHash": "sha256-SKpW2IuKRXnS8kf8OP7cVaLuNo8Uv++yePcE17DtH2U=",
         "owner": "google",
         "repo": "skills",
-        "rev": "800a8dc94c0853ddf23b9efd788eb95390b3f8e6",
+        "rev": "1e081a7ac3b3b7dcc75d368f6bdef2eb1ffebc89",
         "type": "github"
       },
       "original": {

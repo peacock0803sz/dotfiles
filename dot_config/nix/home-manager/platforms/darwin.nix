@@ -44,6 +44,7 @@ in
       src = oldAttrs.src.overrideAttrs (_: { name = "raycast.dmg"; });
     }))
     brewCasks.slack
+    brewCasks.tinycast
     brewCasks.utm
     (brewCasks.visual-studio-code.overrideAttrs (oldAttrs: {
       src = oldAttrs.src.overrideAttrs (_: { name = "stable.zip"; });
@@ -59,7 +60,7 @@ in
     (brewCasks.lasso-app.overrideAttrs (oldAttrs: {
       src = pkgs.fetchurl {
         url = builtins.head oldAttrs.src.urls;
-        hash = "sha256-n+wxLHnA/LI42LRXvWC3jgJfmdmrUK3lncBwHt7UhuE=";
+        hash = "sha256-qQK68QHRd01U2QalA+w6T4KYAfXLm5qXVP6ZbWBql0s=";
       };
     }))
   ];

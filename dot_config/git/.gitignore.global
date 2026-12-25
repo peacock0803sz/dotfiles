@@ -226,6 +226,7 @@ result
 .opencode/
 .superpowers/*
 docs/superpowers/*
+docs/superpowers
 
 .playwright-mcp/*
 

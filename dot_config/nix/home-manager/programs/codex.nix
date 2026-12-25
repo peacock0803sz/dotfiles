@@ -96,8 +96,13 @@ in
       name = "codex";
       paths = [ llm-agents.codex ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
+      # spec-kit の specs/ と superpowers の docs/superpowers/ を notizen 側の実体へ symlink する
+      # (Claude Code の SessionStart hook 相当)。~/.codex/hooks.json は Linux では Orca が
+      # 書き換えるうえ、hook は内容が変わるたびに /hooks での信頼し直しが要るので、
+      # 起動ディレクトリで走るラッパーに持たせる。notizen が無い・古い場合も起動は妨げない
       postBuild = ''
-        wrapProgram $out/bin/codex "--add-flags" "-c '$(cat ${mcpConfig})'"
+        wrapProgram $out/bin/codex "--add-flags" "-c '$(cat ${mcpConfig})'" \
+          --run 'notizen link >/dev/null 2>&1 || true'
       '';
       custom-instructions = builtins.readFile ../../../agents/AGENTS.md;
     };

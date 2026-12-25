@@ -1086,11 +1086,11 @@
         "vim-src": "vim-src"
       },
       "locked": {
-        "lastModified": 1798102004,
-        "narHash": "sha256-S5vKExQTqM5Xsxg99GOec9Ln6v/BhFacAbl258AE/8s=",
+        "lastModified": 1798178555,
+        "narHash": "sha256-wymXwV6TIQlLENIoaE942X9jYDLwQtxxIf6auR3dWaw=",
         "owner": "kawarimidoll",
         "repo": "vim-overlay",
-        "rev": "661780cf5996ac2ec192ada1a495b3c37005797b",
+        "rev": "187926b10a3e2ba05107e647d575d967fd620658",
         "type": "github"
       },
       "original": {
@@ -1102,11 +1102,11 @@
     "vim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798047817,
-        "narHash": "sha256-TQOcCTY0kodA7z5yaFtjQXZhaOv70KxtdRVIzLHKymk=",
+        "lastModified": 1798143230,
+        "narHash": "sha256-KD2cPn8wGRrpnF3tLEWG1IFt3cz4JLM0le3HcCnwZ4s=",
         "owner": "vim",
         "repo": "vim",
-        "rev": "4fabb7cb36b19bcb4713336d29c12226f395eeb6",
+        "rev": "41c2ab31138b282c8bc31e6162e6d088e797ae35",
         "type": "github"
       },
       "original": {

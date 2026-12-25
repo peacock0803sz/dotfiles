@@ -10,6 +10,8 @@ in
   home.packages = with pkgs; [
     bubblewrap
   ];
+  # Orca CLI (orca / orca-ide)
+  home.sessionPath = [ "$HOME/.orca/cli/bin" ];
 
   # Let the CLI manage its shared daemon so remote-control start/stop/pair
   # continue to use the same instance as interactive Codex sessions.

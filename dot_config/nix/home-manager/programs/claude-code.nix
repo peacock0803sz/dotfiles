@@ -185,9 +185,10 @@ in
         host = "https://git.p3ac0ck.net";
         tokenSuffix = "git_p3ac0ck_net";
       });
+      slack_pyconjp = (import ./mcp-servers/slack { inherit pkgs; workspace = "pyconjp"; });
     } // openpencil.server
       // (import ./mcp-servers/pencil { inherit pkgs lib; agent = "claudeCodeCLI"; })
-      // (if hostName == "arpeggio" then {
+      // (if hostName == "arpeggio" || hostName == "forte" then {
       devin = (import ./mcp-servers/devin { inherit pkgs; });
       gcloud = (import ./mcp-servers/gcloud { inherit pkgs; });
       gitea_groove-x_io = (import ./mcp-servers/gitea {
@@ -198,7 +199,6 @@ in
       gx-creative-assets = (import ./mcp-servers/gx-creative-assets { });
       lovot = (import ./mcp-servers/lovot { inherit pkgs; });
       slack_gx = (import ./mcp-servers/slack { inherit pkgs; workspace = "gx"; });
-      slack_pyconjp = (import ./mcp-servers/slack { inherit pkgs; workspace = "pyconjp"; });
     } else { });
   };
 }

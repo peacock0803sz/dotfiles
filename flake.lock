@@ -235,11 +235,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1798090734,
-        "narHash": "sha256-BPlUz3BhbvTGQeC+hXgdDtIvOX6IKjmaHoc1VRvL2is=",
+        "lastModified": 1798182422,
+        "narHash": "sha256-AABgNlwYK2xjESCjNjVCFKFC45abb2m7vUnF2SoLArA=",
         "owner": "felis-terminal",
         "repo": "felis",
-        "rev": "a933bc9ec43b5110c431e053a11e1075a2c02739",
+        "rev": "4af3b3f4e5ce16cd08e5eb3bf28da688f9472256",
         "type": "github"
       },
       "original": {

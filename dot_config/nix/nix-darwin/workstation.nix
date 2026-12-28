@@ -19,7 +19,7 @@
       "google-drive"
       "karabiner-elements"
       "tailscale-app"
-      "thaw@beta"
+      "thaw"
       "vivaldi"
       "zoom"
     ];

@@ -28,6 +28,15 @@ nixpkgs.lib.nixosSystem {
     # Keep the user daemon available without an active SSH login.
     { users.users.${username}.linger = true; }
 
+    # gx-nur のビルドが非公開リポジトリを読むための PAT を nix-daemon に渡す。ファイルは gx-nur の README の手順で手で作る。
+    # nix.settings に書くと、後ろに出力される nixos/default.nix の experimental-features に上書きされて効かない
+    {
+      nix.extraOptions = nixpkgs.lib.mkAfter ''
+        extra-experimental-features = configurable-impure-env
+        !include /etc/nix/gx-secrets.conf
+      '';
+    }
+
     inputs.disko.nixosModules.disko
     inputs.nix-index-database.nixosModules.nix-index
     inputs.nix-monitored.nixosModules.default

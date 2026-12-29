@@ -29,4 +29,5 @@ nixos-bootstrap:
 
 .PHONY:
 nixos-upgrade:
-	sudo nixos-rebuild switch --flake .#$(HOST) --impure
+	# root は非公開リポジトリを取得する SSH 鍵を持たないので、評価は自分のユーザーで行い、反映だけ sudo する
+	nixos-rebuild switch --flake .#$(HOST) --impure --sudo

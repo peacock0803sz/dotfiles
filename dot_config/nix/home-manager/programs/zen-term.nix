@@ -7,7 +7,9 @@ in
   # ZenTerm 本体は brew cask も nixpkgs も無く、アプリ自身が自動更新するので
   # https://github.com/praxis-labs-io/zen-term/releases の dmg から /Applications へ手で入れる。
   # config はホストごとに hosts/*/home.nix で ~/.config/zen-term/config へ symlink する
-  home.packages = [ pkgs.zmx ];
+  home.packages = [
+    # pkgs.zmx 
+  ];
 
   # Settings 画面からの変更は symlink を辿ってリポジトリ側に書かれる
   home.file = {

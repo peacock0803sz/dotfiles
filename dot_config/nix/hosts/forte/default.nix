@@ -64,10 +64,8 @@ nixpkgs.lib.nixosSystem {
           ../../home-manager
           ../../home-manager/platforms/nixos.nix
           ../../home-manager/presets/huge.nix
-          # ../../home-manager/presets/work.nix
+          ../../home-manager/presets/work.nix
           ../../home-manager/programs/agent-skills.nix
-          # work.nix は nix-daemon に PAT を渡す設定が要るので、skill だけ直接読み込む
-          ../../home-manager/programs/gx-agent-recipes.nix
           ../../home-manager/programs/adroit-remote.nix
         ];
       };

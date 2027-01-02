@@ -8,11 +8,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798777908,
-        "narHash": "sha256-ROOfqCUGyw+N3AaEi26YsNkjhM+r3Kyofiasp0AFYLQ=",
+        "lastModified": 1798876255,
+        "narHash": "sha256-XzJHMfFsl5CcjMOxUaSdSBzOm7aYiBLbYoDTAc/3EDw=",
         "owner": "adroit-app",
         "repo": "Adroit",
-        "rev": "494a6bc4ab2a53f5d4fed7eb2935878ab6c1b0f1",
+        "rev": "191148aab985e772ba8a4f1c96978d9fa0ace4ec",
         "type": "github"
       },
       "original": {
